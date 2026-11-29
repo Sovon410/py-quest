@@ -64,3 +64,4 @@ class Solution:
         self.n_queens(board, 0, n, ans)
 
         return ans
+        
