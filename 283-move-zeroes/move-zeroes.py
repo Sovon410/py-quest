@@ -4,6 +4,9 @@ class Solution:
         Do not return anything, modify nums in-place instead.
         """
         n = len(nums)
+        if n == 1:
+            return
+
         insert_pos = 0
         for i in range(n):
             if nums[i] != 0:
