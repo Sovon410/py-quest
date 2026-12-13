@@ -1,14 +1,11 @@
 class Solution:
     def twoSum(self, nums: list[int], target: int) -> list[int]:
-        # Stores seen numbers and their indices
-        seen = {}
+        n = len(nums)
+    
+        if n == 2:
+            return [0, 1]
         
-        for i, num in enumerate(nums):
-            complement = target - num
-            
-            # Check if the complement is already in the map
-            if complement in seen:
-                return [seen[complement], i]
-            
-            # Track the current number and its index
-            seen[num] = i
+        for i in range(0, n - 1):
+            for j in range(i + 1, n):
+                if nums[i] + nums[j] == target:
+                    return [i, j]
