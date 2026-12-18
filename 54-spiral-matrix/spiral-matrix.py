@@ -1,33 +1,33 @@
 class Solution:
     def spiralOrder(self, matrix: List[List[int]]) -> List[int]:
-        m, n = len(matrix), len(matrix[0])
+        if not matrix or not matrix[0]:
+            return []
+        
         result = []
-        s_row, s_col, e_row, e_col = 0, 0, m - 1, n - 1
+        top, left = 0, 0
+        bottom, right = len(matrix) - 1, len(matrix[0]) - 1
 
-        while s_row <= e_row and s_col <= e_col:
-            # Top...
-            for i in range(s_col, e_col + 1):
-                result.append(matrix[s_row][i])
-
-            # Right...
-            for i in range(s_row + 1, e_row + 1):
-                result.append(matrix[i][e_col])
-
-            # Bottom...
-            for i in range(e_col - 1, s_col - 1, -1):
-                if s_row == e_row:
-                    break
-                result.append(matrix[e_row][i])
-
-            # Left...
-            for i in range(e_row - 1, s_row, -1):
-                if s_col == e_col:
-                    break
-                result.append(matrix[i][s_col])
-
-            s_row += 1
-            s_col += 1
-            e_row -= 1
-            e_col -= 1
+        while top <= bottom and left <= right:
+            # Left -> Right
+            for i in range(left, right + 1):
+                result.append(matrix[top][i])
+            top += 1
+            
+            # Top -> Bottom
+            for i in range(top, bottom + 1):
+                result.append(matrix[i][right])
+            right -= 1
+            
+            # Right -> Left
+            if top <= bottom:
+                for i in range(right, left - 1, -1):
+                    result.append(matrix[bottom][i])
+                bottom -= 1
+            
+            # Bottom -> Top
+            if left <= right:
+                for i in range(bottom, top - 1, -1):
+                    result.append(matrix[i][left])
+                left += 1
 
         return result
