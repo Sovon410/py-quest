@@ -1,37 +1,41 @@
 class Solution:
     def searchRange(self, nums: list[int], target: int) -> list[int]:
-        # Helper function to find either the leftmost or rightmost boundary
-        def findBound(is_first: bool) -> int:
-            left, right = 0, len(nums) - 1
-            bound = -1
-            
-            while left <= right:
-                mid = left + (right - left) // 2
-                
-                if nums[mid] > target:
-                    right = mid - 1
-                elif nums[mid] < target:
-                    left = mid + 1
-                else:
-                    # Target found, but we don't stop searching.
-                    bound = mid
-                    if is_first:
-                        # To find the first occurrence, discard the right half
-                        right = mid - 1
-                    else:
-                        # To find the last occurrence, discard the left half
-                        left = mid + 1
-                        
-            return bound
+        lb = self.find_lower_bound(nums, target)
 
-        # 1. Search for the extreme left boundary
-        first = findBound(True)
-        
-        # If the target doesn't exist at all, skip the second search entirely
-        if first == -1:
+        if lb == len(nums) or nums[lb] != target:
             return [-1, -1]
             
-        # 2. Search for the extreme right boundary
-        last = findBound(False)
+        ub = self.find_upper_bound(nums, target)
         
-        return [first, last]
+        return [lb, ub - 1]
+
+    def find_lower_bound(self, nums: list[int], target: int) -> int:
+        n = len(nums)
+        lb = n
+        low = 0
+        high = n - 1
+        
+        while low <= high:
+            mid = low + (high - low) // 2
+            if nums[mid] >= target:
+                lb = mid
+                high = mid - 1
+            else:
+                low = mid + 1
+        return lb
+
+
+    def find_upper_bound(self, nums: list[int], target: int) -> int:
+        n = len(nums)
+        ub = n
+        low = 0
+        high = n - 1
+        
+        while low <= high:
+            mid = low + (high - low) // 2
+            if nums[mid] > target:
+                ub = mid
+                high = mid - 1
+            else:
+                low = mid + 1
+        return ub
