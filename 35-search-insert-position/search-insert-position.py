@@ -1,17 +1,15 @@
 class Solution:
-    def searchInsert(self, nums: List[int], target: int) -> int:
-        left = 0
-        right = len(nums) - 1
+    def searchInsert(self, nums: list[int], target: int) -> int:
+        n = len(nums)
+        lb = n
+        low = 0
+        high = n - 1
         
-        while left <= right:
-            mid = (left + right) // 2
-            
-            if nums[mid] == target:
-                return mid
-            elif nums[mid] < target:
-                left = mid + 1
+        while low <= high:
+            mid = low + (high - low) // 2
+            if nums[mid] >= target:
+                lb = mid
+                high = mid - 1
             else:
-                right = mid - 1
-                
-        # If not found, 'left' is the insertion index
-        return left
+                low = mid + 1
+        return lb
